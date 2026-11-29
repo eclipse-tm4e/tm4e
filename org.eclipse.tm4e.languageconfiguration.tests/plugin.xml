@@ -62,6 +62,15 @@
             contentTypeId="org.eclipse.tm4e.languageconfiguration.tests.content-type.noBlockComment"
             path="language-configurations/language-configuration-no-blockcomment.json">
       </languageConfiguration>
+      <!-- Two languages with the same grammar but different word patterns. A comes first in partition lookups. -->
+      <languageConfiguration
+            contentTypeId="org.eclipse.tm4e.languageconfiguration.tests.crossBundleA"
+            path="language-configurations/word-pattern-cross-bundle-a.json">
+      </languageConfiguration>
+      <languageConfiguration
+            contentTypeId="org.eclipse.tm4e.languageconfiguration.tests.crossBundleZ"
+            path="language-configurations/word-pattern-cross-bundle-z.json">
+      </languageConfiguration>
    </extension>
    <extension
          point="org.eclipse.tm4e.registry.grammars">

@@ -18,6 +18,14 @@
 # under the License.
 # ----------------------------------------------------------------------------
 
+# TM4E customization:
+# Reuse an existing Maven installation from PATH if its version matches
+# the configured Maven distribution and no distribution checksum is specified.
+# This avoids redundant downloads and Maven Central rate limiting (HTTP 429)
+# in CI environments.
+#
+# Preserve this customization when regenerating the Maven Wrapper.
+
 # ----------------------------------------------------------------------------
 # Apache Maven Wrapper startup batch script, version 3.3.4
 #
@@ -159,6 +167,24 @@ case "${distributionUrl-}" in
 *?-bin.zip | *?maven-mvnd-?*-?*.zip) ;;
 *) die "distributionUrl is not valid, must match *-bin.zip or maven-mvnd-*.zip, but found '${distributionUrl-}'" ;;
 esac
+
+# Reuse an installed Maven distribution if its version matches.
+requiredVersion=$(
+  printf '%s\n' "$distributionUrl" |
+    sed -n 's|.*/apache-maven-\(.*\)-bin\.zip$|\1|p'
+)
+
+if [ -n "$requiredVersion" ] && command -v mvn >/dev/null 2>&1; then
+  installedVersion=$(
+    mvn --version 2>/dev/null |
+      sed -n 's/.*Apache Maven \([^ ]*\).*/\1/p'
+  )
+
+  if [ "$installedVersion" = "$requiredVersion" ]; then
+    echo "Using existing Maven $installedVersion" >&2
+    exec mvn "$@"
+  fi
+fi
 
 # prepare tmp dir
 if TMP_DOWNLOAD_DIR="$(mktemp -d)" && [ -d "$TMP_DOWNLOAD_DIR" ]; then

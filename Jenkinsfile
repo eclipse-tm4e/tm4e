@@ -97,7 +97,7 @@ pipeline {
 							'-t /tmp/toolchains.xml'
 						].join(' ')
 
-						withEnv(["MAVEN_OPTS=${maven_opts}"]) {
+						withEnv(["MAVEN_OPTS=${maven_opts}", "MVNW_VERBOSE=true"]) {
 							echo "MAVEN_OPTS: ${env.MAVEN_OPTS}"
 
 							if (env.BRANCH_NAME == 'main') {

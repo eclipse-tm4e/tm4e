@@ -142,7 +142,7 @@
                <with variable="activePart">
                   <and>
                      <instanceof value="org.eclipse.ui.IEditorPart" />
-                     <test property="org.eclipse.tm4e.ui.hasTextMateReconciler" />
+                     <test property="org.eclipse.tm4e.ui.hasTextMateReconciler" forcePluginActivation="true" />
                   </and>
                </with>
             </visibleWhen>
@@ -160,7 +160,7 @@
                         </with>
                         <with variable="activePart">
                            <adapt type="org.eclipse.ui.IEditorPart">
-                              <test property="org.eclipse.tm4e.ui.canSupportTextMate" />
+                              <test property="org.eclipse.tm4e.ui.canSupportTextMate" forcePluginActivation="true" />
                            </adapt>
                         </with>
                      </and>
